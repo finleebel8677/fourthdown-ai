@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#08294b">
+<title>Crazy Golf — Windmill Island</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08294b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;touch-action:none}body{display:flex;align-items:center;justify-content:center}.game{position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);aspect-ratio:16/9;overflow:hidden;background:#59c9ed;box-shadow:0 12px 50px #00172d99;user-select:none}svg,.play{position:absolute;inset:0;width:100%;height:100%}.play{touch-action:none}.hud{position:absolute;inset:0;pointer-events:none}.pill{position:absolute;background:linear-gradient(#194574,#0a2446);border:2px solid #6e9dc5;border-radius:15px;padding:7px 15px;text-align:center;box-shadow:0 4px 0 #07172d,0 7px 16px #00172d55;text-shadow:0 2px 2px #00152d}.hole{left:1.5%;top:2.5%}.hole b{display:block;color:#ffdf4f;font-size:clamp(15px,2.3vw,28px);line-height:1}.hole small,.strokes small{font-size:clamp(10px,1.3vw,16px);font-weight:900}.strokes{right:7.2%;top:2.5%;min-width:105px}.strokes small{display:block}.strokes b{font-size:clamp(22px,3vw,38px);line-height:1;color:#ffdf4f}.pause{pointer-events:auto;position:absolute;right:1.5%;top:2.5%;width:49px;height:49px;border:2px solid #6e9dc5;border-radius:14px;background:linear-gradient(#194574,#0a2446);color:#fff;font-size:23px;font-weight:1000;box-shadow:0 4px 0 #07172d}.power{position:absolute;left:2%;bottom:3%;width:29%;height:clamp(27px,5vw,52px);border:4px solid #17243b;border-radius:40px;background:#091a33;padding:4px;box-shadow:0 3px 0 #0008}.fill{height:100%;width:0;border-radius:30px;background:linear-gradient(90deg,#45df42,#ffe43d 60%,#ff583b)}.power label{position:absolute;left:0;right:0;bottom:-25px;text-align:center;font-size:clamp(10px,1.3vw,15px);font-weight:1000;text-shadow:0 2px 3px #001}.hint{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);padding:7px 13px;border-radius:30px;background:#09264dcc;border:1px solid #ffffff66;font-size:clamp(10px,1.2vw,15px);font-weight:900;white-space:nowrap;text-shadow:0 2px 3px #001;}.modal{display:none;position:absolute;inset:0;background:#04172dcc;align-items:center;justify-content:center;padding:20px;pointer-events:auto}.modal.show{display:flex}.box{max-width:330px;padding:25px;background:linear-gradient(160deg,#1a4775,#0b2344);border:2px solid #91bee3;border-radius:22px;text-align:center;box-shadow:0 14px 40px #0008}.box h2{margin:0 0 8px;color:#ffdf52}.box p{margin:0 0 18px}.action{border:0;border-radius:13px;padding:12px 22px;font-size:16px;font-weight:1000;background:linear-gradient(#ffdf55,#ff9d2d);color:#432500;box-shadow:0 4px 0 #a95018}@media(orientation:portrait){.game{position:absolute;left:50%;top:50%;width:100vh;height:56.25vh;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(90deg)}}
+</style></head>
+<body><main class="game" id="game">
+<svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-label="Windmill Island fantasy mini golf course">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#28a8ef"/><stop offset="1" stop-color="#b8edff"/></linearGradient>
+ <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#b98758"/><stop offset="1" stop-color="#63452f"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#32d5f3"/><stop offset="1" stop-color="#087fc4"/></linearGradient>
+ <pattern id="checks" width="54" height="54" patternUnits="userSpaceOnUse"><rect width="27" height="27" fill="#a5e84c" opacity=".2"/><rect x="27" y="27" width="27" height="27" fill="#a5e84c" opacity=".2"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<g fill="#fff" opacity=".72"><ellipse cx="130" cy="140" rx="110" ry="27"/><ellipse cx="185" cy="125" rx="66" ry="36"/><ellipse cx="1400" cy="240" rx="125" ry="28"/><ellipse cx="1450" cy="220" rx="70" ry="39"/><ellipse cx="900" cy="70" rx="110" ry="20"/></g>
+<g opacity=".7"><path d="M0 750Q260 690 390 790T760 780T1120 760T1600 790V900H0Z" fill="#fff"/><path d="M0 820Q250 760 480 840T900 830T1300 820T1600 850V900H0Z" fill="#e8fbff"/></g>
+<!-- distant floating islands -->
+<g><path d="M210 155Q260 110 330 140L380 230 345 330 270 360 205 290Z" fill="#72513d"/><path d="M195 155Q260 95 350 135L374 205Q292 240 210 200Z" fill="#58b943"/><path d="M230 140q50-38 90 0" fill="none" stroke="#b3ee69" stroke-width="16" stroke-linecap="round"/><path d="M325 205q20 50 0 95" stroke="#47d9fa" stroke-width="22" fill="none"/><path d="M323 210q20 50 0 95" stroke="#d5fbff" stroke-width="5" fill="none"/></g>
+<ellipse cx="800" cy="745" rx="730" ry="120" fill="#001e35" opacity=".25" filter="url(#shadow)"/>
+<!-- island cliff -->
+<path d="M65 590Q110 480 245 450Q330 335 480 340Q570 250 720 265Q825 190 955 225Q1100 135 1260 200Q1440 205 1510 360L1550 550Q1510 675 1370 720L1190 790Q1010 840 820 790Q650 855 480 780Q250 825 130 720Z" fill="url(#cliff)" stroke="#513b2d" stroke-width="12"/>
+<path d="M65 590Q110 480 245 450Q330 335 480 340Q570 250 720 265Q825 190 955 225Q1100 135 1260 200Q1440 205 1510 360L1550 550Q1510 675 1370 720L1190 790Q1010 840 820 790Q650 855 480 780Q250 825 130 720Z" fill="none" stroke="#69c849" stroke-width="25"/>
+<!-- water pool and falls -->
+<path d="M835 360Q920 300 1055 330Q1160 350 1160 445Q1110 510 990 495Q880 500 825 435Z" fill="url(#water)" stroke="#8bdc65" stroke-width="17"/>
+<path d="M1010 490Q1050 575 1090 650L1140 765Q1180 805 1210 770L1150 615Q1110 550 1145 485Z" fill="url(#water)" stroke="#7ce7f7" stroke-width="10"/>
+<g fill="none" stroke="#d7fbff" stroke-width="8" opacity=".8"><path d="M875 395q55-28 105 0t105 0"/><path d="M900 435q50-24 100 0t95 0"/><path d="M1100 555q-15 50 28 90t40 95"/></g>
+<!-- fairway winding route -->
+<path d="M120 620Q120 545 210 530L520 530Q610 525 620 450Q620 365 720 360L950 350Q1080 335 1100 270Q1115 210 1230 205L1370 220Q1460 235 1450 340L1425 445Q1410 510 1320 510L1180 510Q1110 510 1085 565L1055 600Q1025 635 970 635L650 640Q540 650 470 675L230 700Q130 700 120 620Z" fill="#54b934" stroke="#d9c28a" stroke-width="18" stroke-linejoin="round"/>
+<path d="M120 620Q120 545 210 530L520 530Q610 525 620 450Q620 365 720 360L950 350Q1080 335 1100 270Q1115 210 1230 205L1370 220Q1460 235 1450 340L1425 445Q1410 510 1320 510L1180 510Q1110 510 1085 565L1055 600Q1025 635 970 635L650 640Q540 650 470 675L230 700Q130 700 120 620Z" fill="url(#checks)"/>
+<!-- path rails -->
+<path d="M120 620Q120 545 210 530L520 530Q610 525 620 450Q620 365 720 360L950 350Q1080 335 1100 270Q1115 210 1230 205L1370 220Q1460 235 1450 340L1425 445Q1410 510 1320 510L1180 510Q1110 510 1085 565L1055 600Q1025 635 970 635L650 640Q540 650 470 675L230 700Q130 700 120 620Z" fill="none" stroke="#f2dca7" stroke-width="7" stroke-linejoin="round"/>
+<!-- bridge -->
+<path d="M1070 520L1200 520 1200 585 1060 585Z" fill="#a76a34" stroke="#69401f" stroke-width="9"/><path d="M1080 525v55m35-55v55m35-55v55m35-55v55" stroke="#e6a34c" stroke-width="7"/>
+<!-- ramp -->
+<path d="M1240 278l78-30 30 58-82 30Z" fill="#f2e4d0" stroke="#9a623c" stroke-width="7"/><path d="M1260 280l24 30 17-38 23 28" fill="none" stroke="#e95c48" stroke-width="13"/>
+<!-- trees and flowers -->
+<g stroke="#6a462a" stroke-width="7"><path d="M280 425v60m-18-45 18-55 18 55Z" fill="#277f43"/><path d="M1460 450v60m-25-45 25-70 25 70Z" fill="#277f43"/><path d="M1370 150v50m-22-35 22-62 22 62Z" fill="#277f43"/><path d="M480 300v50m-22-35 22-58 22 58Z" fill="#277f43"/></g>
+<g fill="#ffdf52" stroke="#f47b45" stroke-width="4"><circle cx="370" cy="510" r="8"/><circle cx="390" cy="520" r="7"/><circle cx="1340" cy="555" r="9"/><circle cx="1390" cy="570" r="7"/><circle cx="930" cy="325" r="8"/></g>
+<!-- windmill tower -->
+<path d="M565 390L595 255Q700 220 800 255L830 390Q710 435 565 390Z" fill="#d8c7a7" stroke="#76533a" stroke-width="10"/><path d="M630 310v40m110-40v40" stroke="#593e2b" stroke-width="12"/><path d="M680 390v-55q30-35 60 0v55" fill="#49352a" stroke="#68472e" stroke-width="7"/>
+<g id="mill" transform="translate(700 260)"><g id="blades" fill="#fff0d2" stroke="#8b4a2d" stroke-width="9"><path d="M-15-20L-30-220Q0-250 30-220L15-20Z"/><path d="M-15-20L-30-220Q0-250 30-220L15-20Z" transform="rotate(90)"/><path d="M-15-20L-30-220Q0-250 30-220L15-20Z" transform="rotate(180)"/><path d="M-15-20L-30-220Q0-250 30-220L15-20Z" transform="rotate(270)"/></g><circle r="26" fill="#bb7a35" stroke="#75451e" stroke-width="8"/><circle r="9" fill="#ffe17b"/></g>
+<!-- cup and flag -->
+<ellipse cx="1355" cy="218" rx="21" ry="11" fill="#062033"/><path d="M1355 216V115" stroke="#fff" stroke-width="6"/><path d="M1358 118l62 16-62 22Z" fill="#f0443e"/>
+<!-- tee -->
+<circle cx="180" cy="620" r="38" fill="#f7df47" opacity=".45"/><circle cx="180" cy="620" r="28" fill="none" stroke="#fff7a3" stroke-width="5"/>
+</svg>
+<canvas class="play" id="play"></canvas>
+<div class="hud"><div class="pill hole"><b>HOLE 1</b><small>PAR 3 · WINDMILL ISLAND</small></div><div class="pill strokes"><small>STROKES</small><b id="strokeNum">0</b></div><button class="pause" id="pause" aria-label="Pause">Ⅱ</button><div class="power"><div class="fill" id="powerFill"></div><label>SHOT POWER</label></div><div class="hint" id="hint">DRAG BACK FROM THE BALL TO AIM</div></div>
+<div class="modal" id="modal"><div class="box"><h2 id="modalTitle">PAUSED</h2><p id="modalText">Ready for another shot?</p><button class="action" id="resume">RESUME</button></div></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('play'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+const W=1600,H=900,tee={x:180,y:620},cup={x:1355,y:218},ball={x:180,y:620,vx:0,vy:0,r:13};
+let strokes=0,drag=false,aim={x:0,y:0},power=0,moving=false,won=false,paused=false,wind=0,last=0,toast=0;
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.round(r.width*devicePixelRatio);canvas.height=Math.round(r.height*devicePixelRatio);ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)}new ResizeObserver(resize).observe(canvas);resize();
+const green=new Path2D();green.moveTo(120,620);green.bezierCurveTo(120,545,150,530,210,530);green.lineTo(520,530);green.bezierCurveTo(610,525,620,490,620,450);green.bezierCurveTo(620,365,665,360,720,360);green.lineTo(950,350);green.bezierCurveTo(1080,335,1100,300,1100,270);green.bezierCurveTo(1115,210,1170,205,1230,205);green.lineTo(1370,220);green.bezierCurveTo(1460,235,1460,285,1450,340);green.lineTo(1425,445);green.bezierCurveTo(1410,510,1360,510,1320,510);green.lineTo(1180,510);green.bezierCurveTo(1110,510,1085,565,1055,600);green.bezierCurveTo(1025,635,1000,635,970,635);green.lineTo(650,640);green.bezierCurveTo(540,650,470,675,400,680);green.lineTo(230,700);green.bezierCurveTo(130,700,120,660,120,620);green.closePath();
+function msg(t){$('hint').textContent=t;clearTimeout(toast);toast=setTimeout(()=>$('hint').textContent='DRAG BACK FROM THE BALL TO AIM',1500)}
+function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function down(e){if(paused||won||moving)return;const p=pos(e);if(Math.hypot(p.x-ball.x,p.y-ball.y)<65){drag=true;aim=p;canvas.setPointerCapture(e.pointerId);msg('PULL BACK · RELEASE TO SHOOT')}}
+function move(e){if(!drag)return;aim=pos(e);power=Math.min(1,Math.hypot(ball.x-aim.x,ball.y-aim.y)/190);$('powerFill').style.width=power*100+'%'}
+function up(e){if(!drag)return;drag=false;const p=pos(e),dx=ball.x-p.x,dy=ball.y-p.y,len=Math.hypot(dx,dy);if(len>8){const f=Math.min(1,len/190);ball.vx=dx/(len||1)*(1.8+f*14);ball.vy=dy/(len||1)*(1.8+f*14);moving=true;strokes++;$('strokeNum').textContent=strokes;msg('NICE SHOT!')}$('powerFill').style.width='0%'}
+canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+function reflect(nx,ny){const dot=ball.vx*nx+ball.vy*ny;ball.vx=(ball.vx-2*dot*nx)*.48;ball.vy=(ball.vy-2*dot*ny)*.48;ball.x+=nx*4;ball.y+=ny*4}
+function update(dt){wind+=dt*.0007;if(!moving||paused)return;const steps=Math.max(1,Math.ceil(dt/5));for(let i=0;i<steps;i++){const d=dt/steps;ball.x+=ball.vx*d/16;ball.y+=ball.vy*d/16;
+if(!ctx.isPointInPath(green,ball.x,ball.y)){const old={x:ball.x-ball.vx*d/16,y:ball.y-ball.vy*d/16};ball.x=old.x;ball.y=old.y;const a=Math.atan2(ball.y-610,ball.x-790);reflect(Math.cos(a),Math.sin(a));}
+const pond=ball.x>840&&ball.x<1165&&ball.y>325&&ball.y<500;if(pond){ball.x=tee.x;ball.y=tee.y;ball.vx=ball.vy=0;moving=false;msg('SPLASH! BACK TO THE TEE');break;}
+const dx=ball.x-700,dy=ball.y-260,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-wind;const bladeGap=Math.abs(Math.sin(angle))*dist;if(dist<220&&dist>34&&bladeGap<12){reflect(dx/(dist||1),dy/(dist||1));msg('WINDMILL!');}
+if(Math.hypot(ball.x-cup.x,ball.y-cup.y)<23&&Math.hypot(ball.vx,ball.vy)<5){won=true;ball.x=cup.x;ball.y=cup.y;ball.vx=ball.vy=0;$('modalTitle').textContent='HOLE COMPLETE!';$('modalText').textContent='Finished in '+strokes+' strokes. Nice putting!';$('resume').textContent='PLAY AGAIN';$('modal').classList.add('show');break;}
+ball.vx*=Math.pow(.989,d/16);ball.vy*=Math.pow(.989,d/16);}
+if(Math.hypot(ball.vx,ball.vy)<.18){ball.vx=ball.vy=0;moving=false;msg('YOUR SHOT · DRAG TO AIM')}}
+function draw(){ctx.clearRect(0,0,W,H);const mill=$('blades');mill.setAttribute('transform','rotate('+((wind*180/Math.PI)%360)+')');
+if(drag&&!moving){const dx=ball.x-aim.x,dy=ball.y-aim.y,l=Math.hypot(dx,dy);power=Math.min(1,l/190);$('powerFill').style.width=power*100+'%';ctx.save();ctx.setLineDash([10,12]);ctx.strokeStyle='#fff';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(ball.x+dx*1.3,ball.y+dy*1.3);ctx.stroke();ctx.restore();}
+ctx.save();ctx.shadowColor='#00213b99';ctx.shadowBlur=12;ctx.shadowOffsetY=5;const g=ctx.createRadialGradient(ball.x-5,ball.y-6,2,ball.x,ball.y,ball.r+2);g.addColorStop(0,'#fff');g.addColorStop(.75,'#e8f1f7');g.addColorStop(1,'#879daf');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();ctx.restore();ctx.fillStyle='#c4d0d8';for(let i=0;i<6;i++){const a=i*Math.PI/3;ctx.beginPath();ctx.arc(ball.x+Math.cos(a)*6,ball.y+Math.sin(a)*6,1.4,0,Math.PI*2);ctx.fill();}}
+function frame(t){const dt=Math.min(32,t-last||16);last=t;update(dt);draw();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+$('pause').addEventListener('click',()=>{if(won)return;paused=true;$('modalTitle').textContent='PAUSED';$('modalText').textContent='Take a breather, golfer.';$('resume').textContent='RESUME';$('modal').classList.add('show')});
+$('resume').addEventListener('click',()=>{if(won){strokes=0;$('strokeNum').textContent='0';won=false;ball.x=tee.x;ball.y=tee.y;ball.vx=ball.vy=0;moving=false;$('modal').classList.remove('show');msg('DRAG BACK FROM THE BALL TO AIM')}else{paused=false;$('modal').classList.remove('show')}});
+})();
+</script></main></body></html>
