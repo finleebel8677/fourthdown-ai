@@ -69,9 +69,30 @@ canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointermove
 function reflect(nx,ny){const dot=ball.vx*nx+ball.vy*ny;ball.vx=(ball.vx-2*dot*nx)*.48;ball.vy=(ball.vy-2*dot*ny)*.48;ball.x+=nx*4;ball.y+=ny*4}
 function update(dt){wind+=dt*.0007;if(!moving||paused)return;const steps=Math.max(1,Math.ceil(dt/5));for(let i=0;i<steps;i++){const d=dt/steps;ball.x+=ball.vx*d/16;ball.y+=ball.vy*d/16;
 if(!ctx.isPointInPath(green,ball.x,ball.y)){const old={x:ball.x-ball.vx*d/16,y:ball.y-ball.vy*d/16};ball.x=old.x;ball.y=old.y;const a=Math.atan2(ball.y-610,ball.x-790);reflect(Math.cos(a),Math.sin(a));}
-const pond=ball.x>840&&ball.x<1165&&ball.y>325&&ball.y<500;if(pond){ball.x=tee.x;ball.y=tee.y;ball.vx=ball.vy=0;moving=false;msg('SPLASH! BACK TO THE TEE');break;}
-const dx=ball.x-700,dy=ball.y-260,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)-wind;const bladeGap=Math.abs(Math.sin(angle))*dist;if(dist<220&&dist>34&&bladeGap<12){reflect(dx/(dist||1),dy/(dist||1));msg('WINDMILL!');}
-if(Math.hypot(ball.x-cup.x,ball.y-cup.y)<23&&Math.hypot(ball.vx,ball.vy)<5){won=true;ball.x=cup.x;ball.y=cup.y;ball.vx=ball.vy=0;$('modalTitle').textContent='HOLE COMPLETE!';$('modalText').textContent='Finished in '+strokes+' strokes. Nice putting!';$('resume').textContent='PLAY AGAIN';$('modal').classList.add('show');break;}
+const pond=ball.x>985&&ball.x<1155&&ball.y>385&&ball.y<475;
+if(pond){ball.x=tee.x;ball.y=tee.y;ball.vx=ball.vy=0;moving=false;strokes++;$('strokeNum').textContent=strokes;msg('SPLASH! PENALTY STROKE · BACK TO TEE');break;}
+// Four rotating blades are treated as physical paddles, not an invisible circular wall.
+const hx=700,hy=260,bladeAngle=wind;
+let hitBlade=false;
+for(let k=0;k<4;k++){
+ const a=bladeAngle+k*Math.PI/2,ux=Math.cos(a),uy=Math.sin(a);
+ const ax=hx+ux*38,ay=hy+uy*38,bx=hx+ux*208,by=hy+uy*208;
+ const vx=bx-ax,vy=by-ay,den=vx*vx+vy*vy;
+ const t=Math.max(0,Math.min(1,((ball.x-ax)*vx+(ball.y-ay)*vy)/den));
+ const px=ax+t*vx,py=ay+t*vy,ex=ball.x-px,ey=ball.y-py,dd=Math.hypot(ex,ey);
+ if(dd<ball.r+11&&dd>0){
+   const nx=ex/dd,ny=ey/dd;
+   if(ball.vx*nx+ball.vy*ny<0){reflect(nx,ny);hitBlade=true;}
+ }
+}
+if(hitBlade)msg('CLANG! WINDMILL HIT');
+// The cup gently captures a ball that reaches the lip, even at a moderate speed.
+const cupDist=Math.hypot(ball.x-cup.x,ball.y-cup.y),speed=Math.hypot(ball.vx,ball.vy);
+if(cupDist<31){
+ if(speed<9){won=true;ball.x=cup.x;ball.y=cup.y;ball.vx=ball.vy=0;$('modalTitle').textContent='HOLE COMPLETE!';$('modalText').textContent='Finished in '+strokes+' strokes. Nice putting!';$('resume').textContent='PLAY AGAIN';$('modal').classList.add('show');break;}
+ const pull=Math.min(.16,(31-cupDist)*.008);
+ ball.vx+=(cup.x-ball.x)*pull;ball.vy+=(cup.y-ball.y)*pull;
+}
 ball.vx*=Math.pow(.989,d/16);ball.vy*=Math.pow(.989,d/16);}
 if(Math.hypot(ball.vx,ball.vy)<.18){ball.vx=ball.vy=0;moving=false;msg('YOUR SHOT · DRAG TO AIM')}}
 function draw(){ctx.clearRect(0,0,W,H);const mill=$('blades');mill.setAttribute('transform','rotate('+((wind*180/Math.PI)%360)+')');
